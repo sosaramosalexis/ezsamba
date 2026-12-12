@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ezshare // local network share control terminal
+# ezsamba // local network share control terminal
 set -Eeuo pipefail
 
 readonly VERSION="2.0.0"
@@ -51,8 +51,8 @@ ensure_samba() {
 backup_config() {
   local stamp
   stamp="$(date +%Y%m%d-%H%M%S)"
-  cp -a "$CONFIG" "$CONFIG.ezshare-$stamp.bak"
-  printf '%s' "$CONFIG.ezshare-$stamp.bak"
+  cp -a "$CONFIG" "$CONFIG.ezsamba-$stamp.bak"
+  printf '%s' "$CONFIG.ezsamba-$stamp.bak"
 }
 
 valid_share_name() {
@@ -99,7 +99,7 @@ install_share_config() {
   cat >> "$tmp" <<EOF
 
 [$share]
-   comment = Managed by ezshare
+   comment = Managed by ezsamba
    path = $path
    browseable = yes
    read only = $readonly
@@ -307,7 +307,7 @@ system_status() {
     printf '  Shares       : unavailable\n'
   fi
   if command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -q "Status: active"; then
-    note "UFW is active. Ensure your trusted LAN is allowed; ezshare does not change firewall rules."
+    note "UFW is active. Ensure your trusted LAN is allowed; ezsamba does not change firewall rules."
   fi
   pause
 }
@@ -319,10 +319,10 @@ show_help() {
 
   CREATE A SHARE
     Pick a unique share label and an absolute directory path. You can use
-    an existing mounted disk directory. ezshare never formats disks.
+    an existing mounted disk directory. ezsamba never formats disks.
 
   ACCOUNTS
-    An existing Linux user can be granted access, or ezshare can create a
+    An existing Linux user can be granted access, or ezsamba can create a
     locked account with no interactive shell. A Samba password is required.
 
   CONNECT
@@ -337,12 +337,12 @@ show_help() {
 
   CONFIGURATION
     Main file : /etc/samba/smb.conf
-    Backups   : /etc/samba/smb.conf.ezshare-DATE-TIME.bak
+    Backups   : /etc/samba/smb.conf.ezsamba-DATE-TIME.bak
     Validate  : testparm -s
     Service   : systemctl status smbd
 
   NOTE
-    ezshare manages share definitions and the selected directory's top-level
+    ezsamba manages share definitions and the selected directory's top-level
     group/mode. It does not recursively change permissions of existing files.
 EOF
   pause
@@ -358,7 +358,7 @@ main_menu() {
     printf '    %b[2]%b  MANAGE SHARES          //  Inspect or remove share entries\n' "$C_GREEN" "$C_RESET"
     printf '    %b[3]%b  SYSTEM DIAGNOSTICS     //  Samba service and network status\n' "$C_GREEN" "$C_RESET"
     printf '    %b[4]%b  FIELD GUIDE            //  Help and connection instructions\n' "$C_GREEN" "$C_RESET"
-    printf '    %b[0]%b  SHUT DOWN TERMINAL     //  Exit ezshare\n' "$C_AMBER" "$C_RESET"
+    printf '    %b[0]%b  SHUT DOWN TERMINAL     //  Exit ezsamba\n' "$C_AMBER" "$C_RESET"
     printf '  ----------------------------------------------------------------------\n'
     printf '  SYSTEM: %s  |  NODE: %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$(hostname)"
     printf '\n'
@@ -375,7 +375,7 @@ main_menu() {
 }
 
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
-  printf 'ezshare %s — Interactive Samba share control terminal\nUsage: sudo bash install.sh\n' "$VERSION"
+  printf 'ezsamba %s — Interactive Samba share control terminal\nUsage: sudo bash install.sh\n' "$VERSION"
   exit 0
 fi
 require_root
