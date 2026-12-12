@@ -5,15 +5,15 @@ ezsamba is an interactive Bash utility for Debian and Ubuntu servers. Instead of
 Run the installer directly in an interactive terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sosaramosalexis/ezshare/main/install.sh -o ezsamba.sh
+curl -fsSL https://raw.githubusercontent.com/sosaramosalexis/ezsamba/main/install.sh -o ezsamba.sh
 sudo bash ezsamba.sh
 ```
 
 Or clone the repository:
 
 ```bash
-git clone https://github.com/sosaramosalexis/ezshare.git
-cd ezshare
+git clone https://github.com/sosaramosalexis/ezsamba.git
+cd ezsamba
 sudo bash install.sh
 ```
 
@@ -90,4 +90,4 @@ ezsamba manages Samba share definitions and the selected directory's top-level g
 
 ---
 
-<p align="center"><strong>EZSHARE // LOCAL NETWORK SHARE CONTROL</strong><br><em>Keep it local. Keep it yours.</em></p>
+<p align="center"><strong>EZSAMBA // LOCAL NETWORK SHARE CONTROL</strong><br><em>Keep it local. Keep it yours.</em></p>
