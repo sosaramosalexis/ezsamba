@@ -48,9 +48,9 @@ require_root() {
   [[ -t 0 ]] || { fail "Interactive terminal required. Download the script, then run it directly."; exit 1; }
   [[ -r /etc/os-release ]] || { fail "Cannot identify this Linux system."; exit 1; }
   . /etc/os-release
-  case "\${ID:-}" in
+  case "${ID:-}" in
     debian|ubuntu|linuxmint|raspbian|pop) ;;
-    *) note "Designed for Debian/Ubuntu systems. Your distribution: \${PRETTY_NAME:-unknown}" ;;
+    *) note "Designed for Debian/Ubuntu systems. Your distribution: ${PRETTY_NAME:-unknown}" ;;
   esac
 }
 
@@ -147,11 +147,11 @@ choose_account() {
   done < <(getent passwd)
 
   printf '\n  %bAVAILABLE LOCAL ACCOUNTS%b\n' "$C_WHITE" "$C_RESET"
-  if (("\${#accounts[@]}" == 0)); then
+  if (("${#accounts[@]}" == 0)); then
     printf '  No regular accounts found.\n'
   else
-    for choice in "\${!accounts[@]}"; do
-      printf '  %2d  %s\n' "$((choice + 1))" "\${accounts[$choice]}"
+    for choice in "${!accounts[@]}"; do
+      printf '  %2d  %s\n' "$((choice + 1))" "${accounts[$choice]}"
     done
   fi
   printf '\n'
@@ -190,7 +190,7 @@ create_share() {
   ensure_samba || { fail "Samba could not be installed or is not configured."; pause; return; }
 
   ask "  Share label [SharedFiles]: " share || { pause; return; }
-  share="\${share:-SharedFiles}"
+  share="${share:-SharedFiles}"
   valid_share_name "$share" || { fail "Invalid or reserved share name."; pause; return; }
 
   if share_exists "$share"; then
@@ -200,7 +200,7 @@ create_share() {
   fi
 
   ask "  Folder path [/srv/samba/$share]: " path || { pause; return; }
-  path="\${path:-/srv/samba/$share}"
+  path="${path:-/srv/samba/$share}"
   [[ "$path" == /* && "$path" != "/" && "$path" != *$'\n'* ]] || { fail "Use a valid absolute folder path (not /)."; pause; return; }
 
   if [[ ! -d "$path" ]]; then
@@ -256,21 +256,22 @@ list_shares() {
 }
 
 manage_shares() {
-  local share path answer backup tmp
+  local share path answer backup tmp idx=0
   local -a shares=()
   draw_header
   printf '\n  %bSHARE DATABASE%b\n' "$C_WHITE" "$C_RESET"
   ensure_samba || { fail "Samba is unavailable."; pause; return; }
   mapfile -t shares < <(list_shares)
-  if (("\${#shares[@]}" == 0)); then
+  if (("${#shares[@]}" == 0)); then
     note "No custom shares are configured."
     pause; return
   fi
   printf '\n  %-4s %-22s %s\n' "ID" "SHARE" "DIRECTORY"
   printf '  ----------------------------------------------------------------------\n'
-  for share in "\${shares[@]}"; do
+  for share in "${shares[@]}"; do
     path="$(get_share_path "$share")"
-    printf '  %-4s %-22s %s\n' "$((\${#shares[@]}))" "$share" "$path"
+    printf '  %-4s %-22s %s\n' "$((idx + 1))" "$share" "$path"
+    idx=$((idx + 1))
   done
   printf '\n'
   ask "  Enter exact share name to remove (or ENTER to cancel): " answer || { pause; return; }
@@ -311,7 +312,7 @@ system_status() {
   fi
   ip="$(hostname -I 2>/dev/null | xargs || true)"
   printf '  Hostname     : %s\n' "$(hostname)"
-  printf '  IPv4 address : %s\n' "\${ip:-not detected}"
+  printf '  IPv4 address : %s\n' "${ip:-not detected}"
   printf '  Access group : %s\n' "$ACCESS_GROUP"
   if [[ -f "$CONFIG" ]] && command -v testparm >/dev/null 2>&1; then
     count="$(list_shares | wc -l)"
@@ -388,7 +389,7 @@ main_menu() {
   done
 }
 
-if [[ "\${1:-}" == "-h" || "\${1:-}" == "--help" ]]; then
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
   printf 'ezshare %s — Interactive Samba share control terminal\nUsage: sudo bash install.sh\n' "$VERSION"
   exit 0
 fi
