@@ -105,7 +105,7 @@ configure_share() {
   get_password
   getent group "$GROUP_NAME" >/dev/null 2>&1 || groupadd "$GROUP_NAME"
   usermod -aG "$GROUP_NAME" "$SMB_USER"
-  smbpasswd -a -s "$SMB_USER" <<< "$SMB_PASS" || die "Could not register the SMB password for '$SMB_USER'."
+  printf '%s\n%s\n' "$SMB_PASS" "$SMB_PASS" | smbpasswd -a -s "$SMB_USER" || die "Could not register the SMB password for '$SMB_USER'."
   unset SMB_PASS
 
   chown root:"$GROUP_NAME" "$SHARE_PATH"
