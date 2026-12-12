@@ -1,24 +1,3 @@
-# ezshare
-
-<p align="center">
-  <strong>YOUR NETWORK. YOUR FILES. YOUR CONTROL.</strong><br>
-  <em>A Pip-Boy inspired terminal interface for building and managing Samba shares.</em>
-</p>
-
-```text
-     .======================================================================.
-     |  ______ ______  _____ _    _   ___  ______                           |
-     | |  ____|___  / / ____| |  | | / _ \ | ___ \                          |
-     | | |__     / / | (___ | |__| |/ /_\ \| |_/ /                          |
-     | |  __|   / /   \___ \|  __  ||  _  ||    /                           |
-     | | |     / /__  ____) | |  | || | | || |\ \                          |
-     | |_|    /_____|_____/|_|  |_/_| |_|\_| \_|                          |
-     |                                                                      |
-     |             S A M B A   S H A R E   C O N T R O L                   |
-     '======================================================================'
-                    EZSHARE TERMINAL // v2.0.0
-```
-
 ezshare is an interactive Bash utility for Debian and Ubuntu servers. Instead of remembering Samba configuration syntax, use a green-on-black command terminal to create shares, inspect existing share entries, and check service health.
 
 ## Deploy
