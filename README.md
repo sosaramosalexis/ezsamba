@@ -1,12 +1,12 @@
-ezshare is an interactive Bash utility for Debian and Ubuntu servers. Instead of remembering Samba configuration syntax, use a green-on-black command terminal to create shares, inspect existing share entries, and check service health.
+ezsamba is an interactive Bash utility for Debian and Ubuntu servers. Instead of remembering Samba configuration syntax, use a green-on-black command terminal to create shares, inspect existing share entries, and check service health.
 
 ## Deploy
 
 Run the installer directly in an interactive terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/sosaramosalexis/ezshare/main/install.sh -o ezshare.sh
-sudo bash ezshare.sh
+curl -fsSL https://raw.githubusercontent.com/sosaramosalexis/ezshare/main/install.sh -o ezsamba.sh
+sudo bash ezsamba.sh
 ```
 
 Or clone the repository:
@@ -17,7 +17,7 @@ cd ezshare
 sudo bash install.sh
 ```
 
-> **Important:** Do not pipe the installer directly into `sudo bash`. ezshare needs an interactive terminal for its menus and password prompts.
+> **Important:** Do not pipe the installer directly into `sudo bash`. ezsamba needs an interactive terminal for its menus and password prompts.
 
 ## Terminal command deck
 
@@ -27,7 +27,7 @@ sudo bash install.sh
 | **2 — Manage shares** | List configured shares and remove a share definition |
 | **3 — System diagnostics** | Check Samba service, configuration, host and LAN address |
 | **4 — Field guide** | Built-in help and connection instructions |
-| **0 — Exit** | Close ezshare without stopping existing shares |
+| **0 — Exit** | Close ezsamba without stopping existing shares |
 
 ## Create a share
 
@@ -53,12 +53,12 @@ Authenticate using the SMB username and password configured in the wizard.
 
 ## Safety and design
 
-- **No disk formatting.** ezshare never partitions, formats, or mounts drives. Mount a data disk yourself, then select its directory.
+- **No disk formatting.** ezsamba never partitions, formats, or mounts drives. Mount a data disk yourself, then select its directory.
 - **No guest shares.** Access is restricted to members of the `sambashare` group.
 - **No public exposure.** Normal access from devices on the same LAN does not require router port forwarding. Never expose SMB directly to the public internet.
 - **Configuration backup.** The current `/etc/samba/smb.conf` is backed up before a share definition is changed.
 - **Validation first.** The generated configuration is checked with `testparm`. If validation fails, the previous configuration is restored.
-- **No recursive permission rewrite.** ezshare changes the selected directory's top-level group and mode only. It does not recursively change existing files.
+- **No recursive permission rewrite.** ezsamba changes the selected directory's top-level group and mode only. It does not recursively change existing files.
 - **No password display.** SMB passwords are entered silently and are not printed in the completion summary.
 
 ## Requirements
@@ -86,7 +86,7 @@ sudo nano /etc/samba/smb.conf
 
 ## Project scope
 
-ezshare manages Samba share definitions and the selected directory's top-level group/mode. It does not configure firewall rules, create VPN access, mount storage devices, or change router settings. Firewall policy and storage mounting remain under the server administrator's control.
+ezsamba manages Samba share definitions and the selected directory's top-level group/mode. It does not configure firewall rules, create VPN access, mount storage devices, or change router settings. Firewall policy and storage mounting remain under the server administrator's control.
 
 ---
 
